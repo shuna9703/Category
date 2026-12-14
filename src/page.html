@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Category</title>
+<meta name="claude:search" content="画面全体がひとつの楽器になる、ブラウザで動くハーシュノイズの楽器で、モジュラー・シンセサイザーのように音源や加工をつなぎ替えることもできる。暗い画面の中央の円には方程式の図形(ローレンツのアトラクタ、ジュリア集合、ゼータ関数、量子スピンなど25種)が浮かび、指で回すと点の揺れが波形になり、二本指で係数を変え、外側の輪で系を選ぶ。円の外には分数を結ぶファレイのアーチが光の線で架かり、なぞると音域と荒さが変わり、長押しで置いた音は矢印をたどって巡り、描いた閉じた輪は曲線短縮流で丸く縮みながら鳴る。足もとには量子の粒子がひとつあり、触れると井戸に落ち、たたくと観測されて収縮し、ステレオでは左右の耳にまたがるもつれたスピン対の相関が −cos θ に従って変わる。">
+<style>
+/*@css*/
+</style></head><body class="gated">
+<canvas id="field" aria-label="演奏面。触れると音が出ます"></canvas>
+<div id="hud">
+<div id="hudtop"><div class="hbrand"><svg viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="5" cy="5" r="2.6"/><circle cx="21" cy="5" r="2.6"/><circle cx="13" cy="21" r="2.6"/><path d="M8 5h10M6.4 7.4l5.2 11.4M19.6 7.4l-5.2 11.4"/></g></svg><span>Category</span></div><button class="hb" id="hpal" title="配色を変える" aria-label="配色を変える"><i class="wheel"></i></button><button class="hb" id="hsus" title="指を離しても鳴らし続ける" aria-label="持続" aria-pressed="false">∞</button><button class="hb" id="hrec" title="録音する" aria-label="録音" aria-pressed="false"><i class="rdot">●</i><i class="rring" id="hrect"></i></button><button class="hb" id="hpow" title="音を止める" aria-label="停止">■</button></div>
+<div id="hpre"><button class="hb" id="hprev" aria-label="前のプリセット">‹</button><button id="hname" aria-label="プリセットを選ぶ" aria-expanded="false"><span id="hdots" aria-hidden="true"></span><b id="hpn">はじまりの音</b></button><button class="hb" id="hnext" aria-label="次のプリセット">›</button></div>
+<div id="hlist" hidden></div>
+<div id="hhint" aria-hidden="true"></div><div id="sabp" aria-hidden="true"></div>
+<div id="htoast" role="status" aria-live="polite"><span id="htt"></span><button id="hta" hidden></button></div>
+<div id="hbot"><div class="hbl"><button class="hb" id="hhelp" aria-label="手の動きの一覧">?</button><button class="hb on" id="hqm" aria-pressed="true" title="量子のふるまい" aria-label="量子のふるまい"><i class="qpsi">ψ</i></button></div><button class="hb" id="hdeck" title="つまみと設定" aria-label="つまみと設定"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" opacity=".45"/><circle cx="9" cy="7" r="2.3" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="2.3" fill="currentColor" stroke="none"/></svg></button><button class="hb" id="hclr" title="置いた音を消す" aria-label="置いた音を消す" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="17" cy="14" r="2.2" fill="currentColor" stroke="none"/><path d="M4.5 19.5 19.5 4.5"/></svg></button></div>
+</div>
+<div id="gate"><div class="gmark" aria-hidden="true"><svg viewBox="0 0 26 26" width="38" height="38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="5" cy="5" r="2.6"/><circle cx="21" cy="5" r="2.6"/><circle cx="13" cy="21" r="2.6"/><path d="M8 5h10M6.4 7.4l5.2 11.4M19.6 7.4l-5.2 11.4"/></g></svg></div><div id="gcore"><button id="ign" aria-label="点火。非常に大きなノイズが出ます。端末の音量を下げてから押してください。" title="点火　非常に大きなノイズが出ます。端末の音量を下げてから押してください。"></button><svg class="gvol" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor" stroke="none"/><path d="M15.5 9.4a3.6 3.6 0 0 1 0 5.2"/><path d="M18.8 6.8a7.4 7.4 0 0 1 0 10.4" opacity=".28"/><path d="M22 4.2a11 11 0 0 1 0 15.6" opacity=".14"/><path d="M36 5.5v12m-4.6-4.6L36 17.5l4.6-4.6"/></svg></div><button class="hb" id="glk" aria-label="先に、手の動きを見る" title="手の動きを見る">?</button></div>
+<div id="fguide" hidden role="dialog" aria-modal="true" aria-labelledby="fgt"><div class="gc"><button class="hb" id="gclose" aria-label="閉じる">✕</button><h2 id="fgt">手の動きが、<br>そのまま音になる</h2><p class="gsub">指を離すと静かになります。鳴らし続けたいときは、右上の ∞ を押します。</p><div id="gitems"></div><p class="gfoot">マウスでは、ドラッグが「なぞる」、クリックが「たたく」、押したままが「長押し」、ホイールが「つまむ」、Shift＋ホイールが「ひねる」になります。キーボードでは、← → でプリセット、↑ ↓ で系を選び、スペースで持続、Q で量子のふるまいを切り替えます。細かな設定は、下の中央にあるつまみの形のボタンから開きます。</p></div></div>
+<div id="deck" aria-hidden="true"><div id="bgglow"></div><div id="deckin">
+<div id="top"><div class="brand"><button id="back">⌄ 楽器にもどる</button><button id="palb" title="配色">🎨</button><button id="modeb"></button></div>
+<canvas id="sc" width="600" height="140"></canvas>
+<div class="row" style="margin-top:6px"><button class="big" id="go">▶ 点火</button><button class="big" id="dice">🎲 ダイス</button><button class="big" id="rec">● 録音</button></div><div class="warn">⚠ 大きな音が出ます。端末の音量を下げてから点火してください。</div><div id="cpu" style="display:none;margin-top:6px;font-size:11px;color:var(--ac);text-align:center"></div></div>
+<main id="cards">
+<details class="card wide" id="guide" open data-g="play" data-s="1" style="order:0"><summary style="cursor:pointer;font-weight:bold;color:var(--ac)">はじめに(初めての方へ)</summary>
+<p style="margin:6px 0">ここは楽器の奥にある操作盤です。プリセットやつまみ、加工の順序、シーケンサー、保存などを細かく扱います。演奏は全画面の楽器で行います。左上の「⌄ 楽器にもどる」で戻れます。操作盤を開いているあいだも、音は鳴り続けます。</p>
+<p style="margin:6px 0"><b>① 端末の音量を下げる。</b>非常に大きな音が出ます。<br><b>② 「▶ 点火」を押す。</b>そのあと、下のプリセットを一つ選びます。<br><b>③ つまみは上下になぞる。</b>ダブルタップで初期値に戻り、🎲 ダイスでランダムな音が出ます。</p>
+<p style="margin:6px 0;color:var(--mu)">おもな機能: 力学系25種と音源16種 / 帰還ミキサー(ノーインプット)・ファズ・ピッチシフター / 接続図の箱をつかんで加工の順序を入れ替え / 16ステップのシーケンサー / 交配・自動淘汰・自動演奏 / パッチの保存。音が途切れるときは STEREO を切り、画面を点けたままにしてください。<br>右上のボタンで「かんたん」と「くわしく」を切り替えられます。「くわしく」では、下のタブ(演奏・音源・加工・時間・進化・保存)で画面を切り替えます。</p></details>
+<div class="card" data-g="play" data-s="1" style="order:1"><div class="hd">プリセット</div><div class="row" id="pre"></div></div>
+<div class="card" id="macros" data-g="play" data-s="1" style="order:1"><div class="hd">つまみ <small style="color:var(--mu);font-weight:400;letter-spacing:0">プリセットを選んでから、上下になぞります</small></div><div class="g" id="mg" style="grid-template-columns:repeat(2,1fr)"></div>
+<label style="display:block;color:var(--mu);font-size:11px;margin-top:10px">音量</label><input type="range" id="mvs" min="0" max="100" value="15"></div>
+<div class="card" id="rl" hidden data-g="play" data-s="1" style="order:7"></div>
+<div class="card" data-g="play" style="order:4"><div class="hd">自動演奏 <small id="am" style="color:var(--mu);font-weight:normal"></small></div>
+<div class="row"><button class="big" id="ago">▶ 自動演奏</button></div><div class="row" id="adur"></div>
+<div style="color:var(--mu);font-size:11px;margin-top:4px">ゆらぎの発生源(カオス系から選びます)</div><div class="row" id="adr"></div>
+<label style="display:block;color:var(--mu);font-size:11px;margin-top:4px">うねりの速さ <b id="asv" style="float:right;color:var(--fg);font-weight:normal"></b></label><input type="range" id="asp" min="0" max="100" value="40">
+<label style="display:block;color:var(--mu);font-size:11px">ふれ幅 <b id="aiv" style="float:right;color:var(--fg);font-weight:normal"></b></label><input type="range" id="aiw" min="0" max="100" value="35">
+<label style="display:block;color:var(--mu);font-size:11px">カオスの強さ κ <b id="akv" style="float:right;color:var(--fg);font-weight:normal"></b></label><input type="range" id="ack" min="0" max="100" value="85">
+<canvas id="adv" width="600" height="110" style="height:70px;margin-top:4px"></canvas>
+<div class="row"><button id="ast">構造も自動で変える</button></div></div>
+<div class="card" data-g="time" style="order:33"><div class="hd">ループ <small id="lst" style="color:var(--mu);font-weight:normal"></small></div><div class="row" id="ll"></div><div class="row"><button id="lcap">⟳ 録音してループ</button><button id="lovr">＋重ね録り</button><button id="lstop">■ 停止</button><button id="lfft">∿ FFT</button><button id="lsu">SU₂</button></div><div class="g" id="lt_"></div></div>
+<div class="card wide" data-g="proc" style="order:21"><div class="hd">接続図 <small style="color:var(--mu);font-weight:normal">タップで素通し(id)・ドラッグで順序を入れ替え</small></div><svg id="dg" viewBox="0 0 600 150" style="width:100%;touch-action:pan-y"></svg></div>
+<div class="card" data-g="play" data-s="1" style="order:5"><div class="hd">アトラクタ</div><canvas id="at" width="600" height="300" style="height:200px"></canvas></div>
+<div class="card" data-g="src" style="order:11"><div class="hd">力学系の音源</div><div class="row" id="seg"></div><div class="g" id="src"></div></div>
+<div class="card" data-g="src" style="order:12"><div class="hd">音源バンク(重ねて使えます)</div><div class="g" id="bank"></div><div id="xm" style="margin-top:6px"><div style="color:var(--mu);font-size:11px">音源ごとに FFT や SU₂ を直接かけます</div></div></div>
+<div class="card" data-g="src" style="order:13"><div class="hd">音源バンク II(続き)</div><div class="g" id="bank2"></div></div>
+<div class="card" data-g="src" style="order:14"><div class="hd">低域と打撃</div><div class="g" id="low"></div></div>
+<div class="card" data-g="time" style="order:31"><div class="hd">ステップシーケンサー <span><button id="seqb">OFF</button></span></div><div class="row" id="sqt"></div><div class="row" id="sqp"></div><div id="sq16"></div></div>
+<div class="card" data-g="time" style="order:32"><div class="hd">クロック <span><button id="syn">♩ SYNC</button></span></div><div class="g" id="clk"></div></div>
+<div class="card" data-g="play" style="order:2"><div class="hd">XYパッド</div><div class="row"><select id="px"></select><select id="py"></select></div><div id="pad"><u></u></div></div>
+<div class="card" data-g="proc" style="order:23"><div class="hd">ステレオ <small id="gcor" style="color:var(--mu);font-weight:normal"></small> <span><button id="stb">STEREO</button></span></div>
+<div class="row"><span style="color:var(--mu);font-size:11px">右チャンネルの力学系</span><select id="selr"></select><button id="cks">逆位相</button></div><small id="cksn" style="display:block;color:var(--mu);font-size:11px;margin:2px 0 4px"></small><div class="g" id="stg"></div>
+<canvas id="gon" width="300" height="300" style="width:min(60vw,240px);height:min(60vw,240px);margin:6px auto 0;display:block"></canvas></div>
+<div class="card" data-g="play" style="order:3"><div class="hd">回転軸パッド(S²) <span id="tg"></span></div><canvas id="sp" width="300" height="300" style="width:min(70vw,300px);height:min(70vw,300px);margin:0 auto;touch-action:none"></canvas></div>
+<div id="chain" data-g="proc" style="order:22"></div>
+<div class="card" data-g="play" style="order:6"><div class="hd">モーフ(A ⇄ B)</div><div class="row"><button id="sa">Aに記録</button><button id="sb">Bに記録</button><button id="ob">並び順も</button></div><input type="range" id="mo" min="0" max="1000" value="0"></div>
+<div class="card" data-g="save" style="order:51"><div class="hd">パッチ(保存・呼び出し) <small id="pm" style="color:var(--mu);font-weight:normal"></small></div>
+<div class="row" id="ps1"></div><div class="row" id="ps2"></div>
+<div class="row"><button id="pex">⬇ 書き出し</button><button id="pim">⬆ 読み込み</button><button id="pcd">コード表示</button><button id="pdef">初期化</button><input type="file" id="pf" accept=".json,application/json" hidden></div>
+<textarea id="pj" rows="3" placeholder="パッチのコード(JSON)を貼り付けて「適用」を押します" style="width:100%;box-sizing:border-box;margin-top:4px;background:var(--bg);color:var(--fg);border:0;border-radius:6px;font:11px ui-monospace,monospace;-webkit-user-select:text;user-select:text"></textarea><div class="row"><button id="pap">↥ 適用</button></div></div>
+<div class="card" data-g="evo" style="order:41"><div class="hd">交配 <small id="bm" style="color:var(--mu);font-weight:normal"></small></div>
+<div class="row"><select id="b1"></select><span>×</span><select id="b2"></select></div>
+<label style="display:block;color:var(--mu);font-size:11px;margin-top:6px">変異 <b id="bmv" style="float:right;color:var(--fg);font-weight:normal"></b></label><input type="range" id="bmu" min="0" max="100" value="20">
+<div class="row"><button id="bgo" class="big" style="margin:4px 0">🧬 子を産む</button><button id="bnx" class="big" style="margin:4px 0">⏭ 次の世代</button></div><div class="row"><button id="bnl">焼きなまし</button><small id="bgn" style="color:var(--mu)"></small></div><div class="g" id="kids"></div></div>
+<div class="card" data-g="evo" style="order:42"><div class="hd">自動淘汰 <small id="evm" style="color:var(--mu);font-weight:normal"></small></div>
+<div class="row"><button class="big" id="evgo">🧪 自動淘汰を開始</button></div>
+<div class="row"><span style="color:var(--mu);font-size:11px">最優秀の個体を</span><select id="evsl"></select><button id="evch">続けて自動演奏</button><button id="evcy">くり返す</button></div>
+<div class="row"><span style="color:var(--mu);font-size:11px">お手本(最大4つ)</span><button id="rfn">＋いまの音</button><select id="rfs"></select><button id="rfsb">＋スロット</button><button id="evfb">🎵 ＋音声ファイル</button><input type="file" id="evfl" accept="audio/*" hidden><small id="evrfm" style="color:var(--mu)"></small></div><div id="rfl"></div><div id="evrfv" style="color:var(--mu);font-size:11px"></div>
+<div style="color:var(--mu);font-size:11px;margin-top:8px">採点セット(目的別)</div><div class="row" id="wsb"></div>
+<div class="row"><input id="wsn" placeholder="名前" maxlength="12" style="flex:1;min-width:70px;background:var(--bg);color:var(--fg);border:0;border-radius:5px;padding:9px;font:inherit;-webkit-user-select:text;user-select:text"><button id="wss">保存</button></div>
+<div class="row"><select id="wsl"></select><button id="wsc">呼び出し</button><button id="wsd">削除</button></div><div id="evs"></div>
+<canvas id="evc" width="600" height="80" style="height:56px;margin-top:4px"></canvas></div>
+<div class="card" data-g="evo" style="order:43"><div class="hd">録音の一覧 <small id="arm" style="color:var(--mu);font-weight:normal"></small></div>
+<div class="row"><button id="evrc">周回ごとに録音</button><select id="evrl"></select><button id="arclr">全消去</button></div><div id="arl"></div></div>
+<div class="card" data-g="save" style="order:50"><div class="hd">配色</div><div class="row" id="palr"></div><div style="color:var(--mu);font-size:11px;margin-top:6px">タブごとに色相が変わります。ヘッダーの 🎨 でも切り替えられます。</div></div>
+<div class="card" data-g="save" style="order:52"><div class="hd">マスター <span><button id="safe">安全リミッタ</button></span></div><div class="g" id="mst"></div></div>
+</main>
+<p style="color:var(--mu);font-size:11px;margin:14px 2px 0;text-align:center">Category — 音の生成・保存・解析はすべてこの端末のブラウザの中で行われます。大音量・長時間の試聴にご注意ください。</p>
+</div>
+<nav id="tabs"></nav>
+</div>
+<script>
+//@js
+</script></body></html>
